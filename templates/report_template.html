@@ -1,0 +1,52 @@
+<html>
+<head>
+    <title>Resume Report</title>
+</head>
+<body>
+    <h1>Resume Analysis Report: {{ name }}</h1>
+
+    <h2>🧠 Skills</h2>
+    <ul>
+        {% for skill in skills %}
+        <li>{{ skill }}</li>
+        {% endfor %}
+    </ul>
+
+    <h2>🎓 Education</h2>
+    <ul>
+        {% for edu in education %}
+        <li>{{ edu }}</li>
+        {% endfor %}
+    </ul>
+
+    <h2>🏢 Experience</h2>
+    <ul>
+        {% for exp in experience %}
+        <li>{{ exp }}</li>  <!-- ✅ FIXED: loop for plain strings -->
+        {% endfor %}
+    </ul>
+
+    <h2>🔍 Verification</h2>
+    <ul>
+        {% for v in verification %}
+        <li>
+            {{ v.company }} — Confidence: {{ v.confidence_score }}%  
+            (LinkedIn: {{ v.verified_linkedin }}, Google: {{ v.verified_google }}, Website: {{ v.verified_company_site }})
+        </li>
+        {% endfor %}
+    </ul>
+
+    <h2>🚨 Fraud Detection</h2>
+    <ul>
+        {% for f in fraud %}
+        <li>
+            {{ f.company }} — Score: {{ f.fraud_score }} — 
+            {{ "⚠️ Flagged" if f.is_flagged else "✅ Clear" }}
+        </li>
+        {% endfor %}
+    </ul>
+
+    <h2>📊 Job Matching</h2>
+    <p>Match Score: <strong>{{ match_score }}%</strong></p>
+</body>
+</html>
